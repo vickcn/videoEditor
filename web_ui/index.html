@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Auto Editor Preview</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; margin: 24px; background: #faf7f0; color: #222; }
+    .wrap { max-width: 980px; margin: auto; }
+    input, button { padding: 8px 10px; border-radius: 8px; border: 1px solid #ccc; }
+    button { cursor: pointer; }
+    video { width: 100%; background: #111; border-radius: 16px; margin: 16px 0; }
+    pre { background: #fff; border: 1px solid #eee; padding: 16px; border-radius: 12px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AI Auto Editor Preview</h1>
+    <p>輸入 project_id 與影片路徑即可預覽，例如：<code>/media/demo/output/rough_cut.mp4</code></p>
+    <input id="project" placeholder="project_id" value="demo" />
+    <input id="videoPath" placeholder="/media/demo/output/rough_cut.mp4" size="42" />
+    <button onclick="loadVideo()">載入影片</button>
+    <button onclick="loadTimeline()">讀取 Timeline</button>
+    <video id="player" controls></video>
+    <pre id="out">尚未載入</pre>
+  </div>
+  <script>
+    const api = location.origin;
+    function loadVideo() {
+      const p = document.getElementById('videoPath').value || `/media/${document.getElementById('project').value}/output/rough_cut.mp4`;
+      document.getElementById('player').src = p;
+    }
+    async function loadTimeline() {
+      const project = document.getElementById('project').value;
+      const r = await fetch(`${api}/projects/${project}/timeline`);
+      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
